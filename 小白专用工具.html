@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>免费的小白专用工具，玩不转，活着干啥？</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: #f5f5f5;
+        }
+        .login-box {
+            width: 320px;
+            padding: 30px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px #0000001a;
+        }
+        .login-box h2 {
+            text-align: center;
+            margin-top: 0;
+        }
+        .item {
+            margin-bottom: 16px;
+        }
+        .item label {
+            display: block;
+            margin-bottom: 6px;
+        }
+        .item input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 11px;
+            background: #2478f5;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .tip {
+            color: red;
+            text-align: center;
+            height: 20px;
+        }
+        .tool-page {
+            display: none;
+            text-align: center;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 24px;
+            background: #2478f5;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="login-box" id="loginWrap">
+        <h2>登录</h2>
+        <div class="tip" id="errTip"></div>
+        <div class="item">
+            <label>用户名</label>
+            <input type="text" id="username" placeholder="请输入用户名">
+        </div>
+        <div class="item">
+            <label>密码</label>
+            <input type="password" id="password" placeholder="请输入密码">
+        </div>
+        <button onclick="login()">登录</button>
+        <h6>注意！你正在使用游客模式，刷新后请重新登录！</h6>
+    </div>
+
+    <div class="tool-page" id="toolWrap">
+        <h2>工具（万能查询工具）</h2>
+        <a href="https://www.ip.cn" target="_blank">点击进入</a>
+        <h2>工具（编程学习网站）</h2>
+        <a href="https://www.runoob.com" target="_blank">点击进入</a>
+        <h2>工具（微软官方学习网站）</h2>
+        <a href="https://learn.microsoft.com/zh-cn/" target="_blank">点击进入</a>
+        <h2>工具（某主流对话AI）</h2>
+        <a href="https://chat.deepseek.com" target="_blank">点击进入</a>
+        <h2>工具（某主流视频生成AI）</h2>
+        <a href="https://klingai.com" target="_blank">点击进入</a>
+        <h3>工具（英伟达官方云游戏平台，貌似需要梯子或者加速器）</h3>
+        <a href="https://play.geforcenow.com" target="_blank">点击进入</a>
+        <h3>工具（腾讯官方云游戏平台，要开通会员，国内直连）</h3>
+        <a href="https://start.qq.com" target="_blank">点击进入</a>
+
+    </div>
+
+    <script>
+        let loginStatus = false;
+
+        window.onload = function () {
+            renderView();
+        }
+
+        // 登录校验
+        function login() {
+            const user = document.getElementById('username').value;
+            const pwd = document.getElementById('password').value;
+            const tip = document.getElementById('errTip');
+
+            if (user === 'Administrator' && pwd === '654321') {
+                loginStatus = true;
+                tip.innerText = '';
+                renderView();
+            } else {
+                tip.innerText = '用户名或密码错误';
+            }
+        }
+
+    
+        function renderView() {
+            const loginDom = document.getElementById('loginWrap');
+            const toolDom = document.getElementById('toolWrap');
+            if (loginStatus) {
+                loginDom.style.display = 'none';
+                toolDom.style.display = 'block';
+            } else {
+                loginDom.style.display = 'block';
+                toolDom.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
